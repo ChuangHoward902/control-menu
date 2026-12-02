@@ -1,0 +1,87 @@
+# control-menu
+
+An in-game menu (F5) for two other mods: the first-person view and FOV of [first-person-native](https://github.com/ChuangHoward902/first-person-native), and the steering-wheel settings of [wheel-support](https://github.com/ChuangHoward902/wheel-support). Changes take effect at once and are kept for the next start.
+
+> **This repository contains no game files.** You must supply your own copy of the game. Nothing here downloads, extracts or redistributes game content.
+
+> **Tested on one PC only (mine).** It may not work the same on other hardware, other runtime versions or other game builds.
+
+## What it does
+
+**View / FOV** (needs first-person-native):
+
+- First person on / off, and first person in vehicles
+- First-person FOV multiplier and third-person FOV multiplier (0.5 to 2.0)
+
+**Steering wheel** (needs a runtime built with wheel-support):
+
+- Centering force, and centering at small turns (the share that pulls in full as soon as the wheel leaves the centre)
+- Damping
+- Impact / rumble strength
+- Steering sensitivity and anti dead zone
+
+Each part works on its own: without first-person-native the view page does nothing, and without the wheel runtime the wheel page does nothing.
+
+## Keys
+
+| Key | Action |
+|---|---|
+| F5 | Open / close the menu |
+| Up / Down (Numpad 8 / 2) | Move |
+| Left / Right (Numpad 4 / 6) | Change a value |
+| Enter (Numpad 5) | Select |
+| Backspace (Numpad 0) | Back |
+
+While the menu is open the arrow keys drive the menu, not the game.
+
+## How it works
+
+The menu is drawn with the SHVI SDK's UI toolkit through the game's own UI drawing functions, in a dark blue theme. It talks to the other mods through the process environment (they all run in the same process):
+
+- View: it sets `FIRST_PERSON_NATIVE_SET_*`, which first-person-native takes every few frames, and reads first-person-native's state from `FIRST_PERSON_NATIVE_*` when the menu opens. first-person-native saves the FOV in its own ini.
+- Wheel: it sets the runtime's `VICTORY_WHEEL_*` variables, which the wheel runtime reads again every half second, and saves them under `[wheel]` in `control_menu.ini` next to the plugin. Saved values are handed over again at every start and win over the launcher's.
+
+## Requirements
+
+- Your own copy of the supported Xbox Series build of the game, run through a VIctory runtime with the SHVI hosted-start adapter, and the SHVI core by [modpapi](https://github.com/modpapi).
+- For the view page: [first-person-native](https://github.com/ChuangHoward902/first-person-native) (the version with "Control from another plugin").
+- For the wheel page: a runtime built with [wheel-support](https://github.com/ChuangHoward902/wheel-support).
+
+## Tested with
+
+| Component | Version |
+|---|---|
+| Runtime | [eikkapine/victory-amd](https://github.com/eikkapine/victory-amd) v2026.11.30.8, rebuilt with the SHVI hosted-start adapter from [Keel62155/VIctoryTrainer](https://github.com/Keel62155/VIctoryTrainer) and wheel-support |
+| Wheel | MOZA R3 base, ES wheel, SR-P Lite pedals |
+| PC | Windows 11, AMD Radeon RX 9070 XT, AMD Ryzen 7 7800X3D, 64 GB RAM |
+
+## Install
+
+1. Copy `control_menu.asi` into your `shvi\plugins\` folder.
+2. Start the game and press F5. `shvi\shvi.log` shows `control_menu: F5 opens the view and wheel menu`.
+
+## Build
+
+```powershell
+$env:SHVI_SDK = "D:\src\shvi-sdk"   # your SHVI SDK checkout
+cmake -S . -B build -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release
+```
+
+The plugin is written to `build\shvi\plugins\control_menu.asi`.
+
+## Known limits
+
+- Labels are English: the toolkit measures only Latin text.
+- If the game's UI drawing functions are not bound for your build, the menu works but nothing appears on screen.
+
+## Credits
+
+- **modpapi** ([github.com/modpapi](https://github.com/modpapi)) for the SHVI SDK, its UI toolkit and the core.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+This project is not affiliated with or endorsed by the game's publisher or developer.
