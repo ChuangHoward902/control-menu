@@ -6,6 +6,8 @@ An in-game menu (F5) for two other mods: the first-person view and FOV of [first
 
 > **For GTA VI, story mode only.** Made for the Xbox Series build of Grand Theft Auto VI (version 1.0.2.1) running on PC through a VIctory runtime. Single-player story mode only: do not use it online.
 
+> **Supported runtime: ReVIctory only**, patched for SHVI and the wheel (see [wheel-support](https://github.com/ChuangHoward902/wheel-support)). The wheel page has been **tested with a MOZA R3 only**.
+
 > **Tested on one PC only (mine).** It may not work the same on other hardware, other runtime versions or other game builds.
 
 ## What it does
@@ -23,6 +25,8 @@ An in-game menu (F5) for two other mods: the first-person view and FOV of [first
 - Steering sensitivity and anti dead zone
 
 Each part works on its own: without first-person-native the view page does nothing, and without the wheel runtime the wheel page does nothing.
+
+![The steering-wheel page](docs/wheel-menu.png)
 
 ## Keys
 
@@ -45,16 +49,16 @@ The menu is drawn with the SHVI SDK's UI toolkit through the game's own UI drawi
 
 ## Requirements
 
-- Your own copy of the supported Xbox Series build of the game, run through a VIctory runtime with the SHVI hosted-start adapter, and the SHVI core by [modpapi](https://github.com/modpapi).
+- Your own copy of the supported Xbox Series build of the game, run through ReVIctory with the SHVI hosted-start patch, and the SHVI core by [modpapi](https://github.com/modpapi).
 - For the view page: [first-person-native](https://github.com/ChuangHoward902/first-person-native) (the version with "Control from another plugin").
-- For the wheel page: a runtime built with [wheel-support](https://github.com/ChuangHoward902/wheel-support).
+- For the wheel page: ReVIctory built with [wheel-support](https://github.com/ChuangHoward902/wheel-support)'s patch (the prebuilt `victory.exe` on the [aim-lock Releases](https://github.com/ChuangHoward902/aim-lock/releases) has it). Only a MOZA R3 has been tested.
 
 ## Tested with
 
 | Component | Version |
 |---|---|
-| Runtime | [eikkapine/victory-amd](https://github.com/eikkapine/victory-amd) v2026.11.30.8, rebuilt with the SHVI hosted-start adapter from [Keel62155/VIctoryTrainer](https://github.com/Keel62155/VIctoryTrainer) and wheel-support |
-| Wheel | MOZA R3 base, ES wheel, SR-P Lite pedals |
+| Runtime | [ReVIctory](https://github.com/ReTerryDavis/ReVIctory) `631b2ed` + the SHVI and wheel patch from wheel-support |
+| Wheel | **MOZA R3** base, ES wheel, SR-P Lite pedals (the only wheel tested) |
 | PC | Windows 11, AMD Radeon RX 9070 XT, AMD Ryzen 7 7800X3D, 64 GB RAM |
 
 ## Install
