@@ -10,6 +10,18 @@ An in-game menu (F5) for two other mods: the first-person view and FOV of [first
 
 > **Tested on one PC only (mine).** It may not work the same on other hardware, other runtime versions or other game builds.
 
+## Quick checklist (for people and AI assistants)
+
+1. **SHVI works.** ReVIctory with the SHVI patch (or the prebuilt `victory.exe` from the [aim-lock Releases](https://github.com/ChuangHoward902/aim-lock/releases)), launched with `VICTORY_SCRIPTHOOK=1` and `VICTORY_SCRIPTHOOK_DIR=<folder with shvi\shvi_core.dll>`.
+   - Check: `shvi\shvi.log` is written at every start. If it isn't, see the checklist in [first-person-native](https://github.com/ChuangHoward902/first-person-native#quick-checklist-for-people-and-ai-assistants).
+2. **Plugin installed.** `control_menu.asi` is in `shvi\plugins\`.
+   - Check: `shvi\shvi.log` has `control_menu: F5 opens the view and wheel menu`. Press F5 in game.
+3. **View page.** It needs [first-person-native](https://github.com/ChuangHoward902/first-person-native).
+   - `control_menu: first_person_native is not running; the view page has no effect`: install that plugin.
+4. **Wheel page.** It needs the wheel runtime with `VICTORY_WHEEL=1` (see the [wheel-support checklist](https://github.com/ChuangHoward902/wheel-support#quick-checklist-for-people-and-ai-assistants)). Only tested with a MOZA R3.
+   - Without it, the wheel page shows values but changes nothing.
+5. **The menu doesn't show.** Too many things drawn at once (for example ESP boxes) can crowd it out. Turn the others off and try again.
+
 ## What it does
 
 **View / FOV** (needs first-person-native):
