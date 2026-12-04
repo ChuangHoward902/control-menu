@@ -12,7 +12,7 @@ An in-game menu (F5) for two other mods: the first-person view and FOV of [first
 
 ## Quick checklist (for people and AI assistants)
 
-1. **SHVI works.** ReVIctory with the SHVI patch (or the prebuilt `victory.exe` from the [aim-lock Releases](https://github.com/ChuangHoward902/aim-lock/releases)), launched with `VICTORY_SCRIPTHOOK=1` and `VICTORY_SCRIPTHOOK_DIR=<folder with shvi\shvi_core.dll>`.
+1. **SHVI works.** ReVIctory with the SHVI patch (or the prebuilt `victory.exe` from the [first-person-native Releases](https://github.com/ChuangHoward902/first-person-native/releases) (GTA6-FOV-Wheel.zip)), launched with `VICTORY_SCRIPTHOOK=1` and `VICTORY_SCRIPTHOOK_DIR=<folder with shvi\shvi_core.dll>`.
    - Check: `shvi\shvi.log` is written at every start. If it isn't, see the checklist in [first-person-native](https://github.com/ChuangHoward902/first-person-native#quick-checklist-for-people-and-ai-assistants).
 2. **Plugin installed.** `control_menu.asi` is in `shvi\plugins\`.
    - Check: `shvi\shvi.log` has `control_menu: F5 opens the view and wheel menu`. Press F5 in game.
@@ -63,7 +63,7 @@ The menu is drawn with the SHVI SDK's UI toolkit through the game's own UI drawi
 
 - Your own copy of the supported Xbox Series build of the game, run through ReVIctory with the SHVI hosted-start patch, and the SHVI core by [modpapi](https://github.com/modpapi).
 - For the view page: [first-person-native](https://github.com/ChuangHoward902/first-person-native) (the version with "Control from another plugin").
-- For the wheel page: ReVIctory built with [wheel-support](https://github.com/ChuangHoward902/wheel-support)'s patch (the prebuilt `victory.exe` on the [aim-lock Releases](https://github.com/ChuangHoward902/aim-lock/releases) has it). Only a MOZA R3 has been tested.
+- For the wheel page: ReVIctory built with [wheel-support](https://github.com/ChuangHoward902/wheel-support)'s patch (the prebuilt `victory.exe` on the [first-person-native Releases](https://github.com/ChuangHoward902/first-person-native/releases) (GTA6-FOV-Wheel.zip) has it). Only a MOZA R3 has been tested.
 
 ## Tested with
 
