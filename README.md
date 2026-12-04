@@ -1,6 +1,8 @@
 # control-menu
 
-An in-game menu (F5) for two other mods: the first-person view and FOV of [first-person-native](https://github.com/ChuangHoward902/first-person-native), and the steering-wheel settings of [wheel-support](https://github.com/ChuangHoward902/wheel-support). Changes take effect at once and are kept for the next start.
+An in-game menu (F5) for two other mods: the first-person view and FOV of [gta6-fov-wheel](https://github.com/ChuangHoward902/gta6-fov-wheel), and the steering-wheel settings of [wheel-support](https://github.com/ChuangHoward902/wheel-support). Changes take effect at once and are kept for the next start.
+
+> **⬇️ Download:** this plugin is in **[GTA6-FOV-Wheel.zip](https://github.com/ChuangHoward902/gta6-fov-wheel/releases/latest)** (with the patched `victory.exe` and the other FOV / wheel plugins). See [gta6-fov-wheel](https://github.com/ChuangHoward902/gta6-fov-wheel#what-to-copy-for-what-you-want) for what to copy.
 
 > **This repository contains no game files.** You must supply your own copy of the game. Nothing here downloads, extracts or redistributes game content.
 
@@ -12,11 +14,11 @@ An in-game menu (F5) for two other mods: the first-person view and FOV of [first
 
 ## Quick checklist (for people and AI assistants)
 
-1. **SHVI works.** ReVIctory with the SHVI patch (or the prebuilt `victory.exe` from the [first-person-native Releases](https://github.com/ChuangHoward902/first-person-native/releases) (GTA6-FOV-Wheel.zip)), launched with `VICTORY_SCRIPTHOOK=1` and `VICTORY_SCRIPTHOOK_DIR=<folder with shvi\shvi_core.dll>`.
-   - Check: `shvi\shvi.log` is written at every start. If it isn't, see the checklist in [first-person-native](https://github.com/ChuangHoward902/first-person-native#quick-checklist-for-people-and-ai-assistants).
+1. **SHVI works.** ReVIctory with the SHVI patch (or the prebuilt `victory.exe` from the [gta6-fov-wheel Releases](https://github.com/ChuangHoward902/gta6-fov-wheel/releases) (GTA6-FOV-Wheel.zip)), launched with `VICTORY_SCRIPTHOOK=1` and `VICTORY_SCRIPTHOOK_DIR=<folder with shvi\shvi_core.dll>`.
+   - Check: `shvi\shvi.log` is written at every start. If it isn't, see the checklist in [gta6-fov-wheel](https://github.com/ChuangHoward902/gta6-fov-wheel#quick-checklist-for-people-and-ai-assistants).
 2. **Plugin installed.** `control_menu.asi` is in `shvi\plugins\`.
    - Check: `shvi\shvi.log` has `control_menu: F5 opens the view and wheel menu`. Press F5 in game.
-3. **View page.** It needs [first-person-native](https://github.com/ChuangHoward902/first-person-native).
+3. **View page.** It needs [gta6-fov-wheel](https://github.com/ChuangHoward902/gta6-fov-wheel).
    - `control_menu: first_person_native is not running; the view page has no effect`: install that plugin.
 4. **Wheel page.** It needs the wheel runtime with `VICTORY_WHEEL=1` (see the [wheel-support checklist](https://github.com/ChuangHoward902/wheel-support#quick-checklist-for-people-and-ai-assistants)). Only tested with a MOZA R3.
    - Without it, the wheel page shows values but changes nothing.
@@ -62,8 +64,8 @@ The menu is drawn with the SHVI SDK's UI toolkit through the game's own UI drawi
 ## Requirements
 
 - Your own copy of the supported Xbox Series build of the game, run through ReVIctory with the SHVI hosted-start patch, and the SHVI core by [modpapi](https://github.com/modpapi).
-- For the view page: [first-person-native](https://github.com/ChuangHoward902/first-person-native) (the version with "Control from another plugin").
-- For the wheel page: ReVIctory built with [wheel-support](https://github.com/ChuangHoward902/wheel-support)'s patch (the prebuilt `victory.exe` on the [first-person-native Releases](https://github.com/ChuangHoward902/first-person-native/releases) (GTA6-FOV-Wheel.zip) has it). Only a MOZA R3 has been tested.
+- For the view page: [gta6-fov-wheel](https://github.com/ChuangHoward902/gta6-fov-wheel) (the version with "Control from another plugin").
+- For the wheel page: ReVIctory built with [wheel-support](https://github.com/ChuangHoward902/wheel-support)'s patch (the prebuilt `victory.exe` on the [gta6-fov-wheel Releases](https://github.com/ChuangHoward902/gta6-fov-wheel/releases) (GTA6-FOV-Wheel.zip) has it). Only a MOZA R3 has been tested.
 
 ## Tested with
 
